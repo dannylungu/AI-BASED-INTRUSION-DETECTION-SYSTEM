@@ -1,0 +1,94 @@
+{
+  "system": {
+    "name": "AI-Based Intrusion Detection System",
+    "version": "1.0.0",
+    "port": 5000,
+    "host": "0.0.0.0",
+    "debug": false
+  },
+  
+  "network": {
+    "default_interface": "eth0",
+    "capture_mode": "simulator",
+    "packet_buffer_size": 1000,
+    "max_packets_per_second": 100
+  },
+  
+  "detection": {
+    "ml_model_path": "models/threat_model.pkl",
+    "scaler_path": "models/scaler.pkl",
+    "retrain_interval_days": 30,
+    "confidence_threshold": 0.7,
+    "port_scan_threshold": 5,
+    "ddos_threshold": 50
+  },
+  
+  "firewall": {
+    "auto_block_enabled": true,
+    "block_critical_threats": true,
+    "block_high_threats": false,
+    "whitelist_ips": [
+      "192.168.1.1",
+      "10.0.0.1"
+    ]
+  },
+  
+  "email": {
+    "enabled": true,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "use_tls": true,
+    "username": "your-email@gmail.com",
+    "password": "your-app-password",
+    "from_address": "your-email@gmail.com",
+    "admin_emails": [
+      "admin@example.com"
+    ],
+    "alert_severity_threshold": ["medium", "high", "critical"],
+    "daily_summary": true,
+    "summary_time": "08:00"
+  },
+  
+  "sms": {
+    "enabled": false,
+    "provider": "twilio",
+    "account_sid": "your_twilio_sid",
+    "auth_token": "your_twilio_token",
+    "from_number": "+1234567890",
+    "admin_numbers": [
+      "+1234567890"
+    ],
+    "alert_severity_threshold": ["critical"]
+  },
+  
+  "database": {
+    "path": "ids_database.db",
+    "backup_enabled": true,
+    "backup_interval_hours": 24,
+    "cleanup_enabled": true,
+    "cleanup_interval_days": 30,
+    "keep_threats_days": 90
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "file": "logs/ids.log",
+    "max_size_mb": 100,
+    "backup_count": 5,
+    "console_output": true
+  },
+  
+  "security": {
+    "session_timeout_days": 7,
+    "password_min_length": 8,
+    "require_email_verification": true,
+    "max_login_attempts": 5,
+    "lockout_duration_minutes": 15
+  },
+  
+  "alerts": {
+    "throttle_enabled": true,
+    "min_alert_interval_seconds": 60,
+    "max_alerts_per_hour": 50
+  }
+}
